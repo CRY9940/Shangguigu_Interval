@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python 基础 · 面试题总结</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155;
+    --text: #e2e8f0; --sub: #94a3b8; --accent: #38bdf8;
+    --green: #4ade80; --orange: #fb923c; --red: #f87171;
+    --purple: #c084fc; --yellow: #facc15;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family: 'Segoe UI','PingFang SC', 'Microsoft YaHei', sans-serif; line-height:1.8; padding:2rem; }
+  .container { max-width:1100px; margin:0 auto; }
+
+  header { text-align:center; margin-bottom:3rem; padding:2rem; background:var(--card); border-radius:16px; border:1px solid var(--border); }
+  header h1 { font-size:2.2rem; background:linear-gradient(135deg, var(--accent), var(--purple)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  header p { color:var(--sub); margin-top:.5rem; }
+
+  .toc { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; margin-bottom:3rem; columns:2; }
+  .toc h2 { column-span:all; margin-bottom:1rem; font-size:1.3rem; color:var(--accent); }
+  .toc a { display:block; color:var(--sub); text-decoration:none; padding:.3rem 0; font-size:.92rem; transition:color .2s; break-inside:avoid; }
+  .toc a:hover { color:var(--accent); }
+  .toc a::before { content:'▸ '; font-size:.7rem; color:var(--accent); }
+
+  section { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; margin-bottom:2rem; }
+  section h2 { font-size:1.5rem; margin-bottom:1.5rem; padding-bottom:.8rem; border-bottom:2px solid var(--border); display:flex; align-items:center; gap:.6rem; }
+  section h3 { color:var(--accent); font-size:1.1rem; margin:1.8rem 0 .8rem; }
+  section h3:first-of-type { margin-top:0; }
+
+  .qa { margin-bottom:1.5rem; padding:1.2rem; background:#0f172a55; border-radius:10px; border-left:3px solid var(--accent); }
+  .qa .q { font-weight:700; color:var(--yellow); font-size:1rem; margin-bottom:.5rem; }
+  .qa .a { color:var(--text); }
+  .qa .a ul { margin:.5rem 0 .5rem 1.5rem; }
+  .qa .a li { margin:.15rem 0; color:var(--sub); }
+
+  pre { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:1.2rem; overflow-x:auto; margin:.8rem 0; font-size:.88rem; line-height:1.6; }
+  code { font-family:'Cascadia Code','Fira Code','JetBrains Mono',Consolas,monospace; color:var(--green); }
+  pre code { color:var(--text); }
+  .kw { color:#c084fc; } .str { color:#4ade80; } .cm { color:#64748b; } .fn { color:#38bdf8; } .num { color:#fb923c; }
+
+  .badge { display:inline-block; padding:.2rem .7rem; border-radius:20px; font-size:.78rem; font-weight:600; }
+  .badge-imp { background:#f8717122; color:var(--red); border:1px solid #f8717144; }
+  .badge-tip { background:#4ade8022; color:var(--green); border:1px solid #4ade8044; }
+  .badge-warn { background:#fb923c22; color:var(--orange); border:1px solid #fb923c44; }
+
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1rem; }
+  .mini-card { background:#0f172a; border:1px solid var(--border); border-radius:10px; padding:1rem; }
+  .mini-card h4 { color:var(--accent); margin-bottom:.5rem; }
+
+  .compare { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:.8rem 0; }
+  .compare>div { padding:1rem; border-radius:10px; }
+  .compare .left { background:#38bdf811; border:1px solid #38bdf833; }
+  .compare .right { background:#c084fc11; border:1px solid #c084fc33; }
+  .compare h5 { margin-bottom:.5rem; }
+
+  .tag { display:inline-block; padding:.15rem .6rem; border-radius:4px; font-size:.75rem; margin:0 .2rem; background:var(--border); color:var(--sub); }
+
+  @media (max-width:768px) {
+    body { padding:1rem; }
+    .toc { columns:1; }
+    .compare { grid-template-columns:1fr; }
+    .card-grid { grid-template-columns:1fr; }
+    header h1 { font-size:1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>🐍 Python 基础 · 高频面试题总结</h1>
+  <p>来源：尚硅谷大模型技术之高频面试题 V2.1.9 &nbsp;|&nbsp; 涵盖 7 大模块 · 30+ 核心考点</p>
+</header>
+
+<!-- ============== TOC ============== -->
+<nav class="toc">
+  <h2>📑 知识图谱</h2>
+  <a href="#s1">1. 数据结构 — list vs tuple</a>
+  <a href="#s2">2. 闭包 — 定义 · 原理 · nonlocal · 实战</a>
+  <a href="#s3">3. 函数 — 装饰器 · lambda · *args/**kwargs</a>
+  <a href="#s4">4. 异步编程 — async/await · 事件循环</a>
+  <a href="#s5">5. 内存管理 — 私有堆 · 引用计数 · GC</a>
+  <a href="#s6">6. GIL — 原理 · 绕过方式 · Python 3.14 变革</a>
+  <a href="#s7">7. 迭代器与生成器</a>
+  <a href="#s8">8. 进程/线程通信 — Pipe · Queue · Manager</a>
+</nav>
+
+<!-- ============ 1. 数据结构 ============ -->
+<section id="s1">
+<h2>🔢 1. 数据结构</h2>
+
+<div class="qa">
+  <div class="q">list 和 tuple 有什么区别？ <span class="badge badge-imp">高频</span></div>
+  <div class="a">
+    <div class="compare">
+      <div class="left"><h5>list（列表）</h5>✅ 可变 — 可增删改<br>✅ 方法丰富：append / extend / pop<br>❌ 不可哈希 → 不能作 dict 的 key</div>
+      <div class="right"><h5>tuple（元组）</h5>🔒 不可变 — 创建后不能改<br>🔒 仅能读取，无修改方法<br>✅ 可哈希 → 能作 dict 的 key</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ============ 2. 闭包 ============ -->
+<section id="s2">
+<h2>🔐 2. 闭包（Closure）<span class="badge badge-imp">高频</span></h2>
+
+<div class="qa">
+  <div class="q">什么是闭包？形成条件是什么？</div>
+  <div class="a">
+    <p><strong>定义：</strong>内部函数引用外部函数的变量（非全局），且外部函数返回内部函数。</p>
+    <p><strong>三个条件：</strong></p>
+    <ul>
+      <li>① 函数嵌套（内部函数定义在外部函数中）</li>
+      <li>② 内部函数引用了外部函数的变量</li>
+      <li>③ 外部函数返回内部函数的引用</li>
+    </ul>
+  </div>
+</div>
+
+<pre><code><span class="kw">def</span> <span class="fn">outer</span>(x):
+    <span class="kw">def</span> <span class="fn">inner</span>(y):
+        <span class="kw">return</span> x + y      <span class="cm"># inner 引用了 outer 的变量 x</span>
+    <span class="kw">return</span> inner           <span class="cm"># outer 返回 inner 的引用</span>
+
+add_5 = outer(<span class="num">5</span>)
+add_5(<span class="num">3</span>)  <span class="cm"># → 8（x=5 被 inner "记住"了）</span></code></pre>
+
+<div class="qa">
+  <div class="q">闭包为什么能保留外部函数的变量？</div>
+  <div class="a">正常情况下函数执行完后变量被销毁。但闭包中，内部函数引用了外部变量形成<strong>「变量捕获」</strong>，使变量不会随外部函数结束而销毁。底层依赖 Python 的<strong>作用域链</strong>：内部函数查变量时先查自身 → 找不到则向上级（外部函数）作用域查找。</div>
+</div>
+
+<div class="qa">
+  <div class="q">如何在闭包中修改外部变量？<span class="tag">nonlocal</span></div>
+  <div class="a">
+    <p>默认只能<strong>读取</strong>，直接赋值会被判定为"定义局部变量"导致报错。<br>需用 <code>nonlocal</code> 声明变量来自外部作用域：</p>
+<pre><code><span class="kw">def</span> <span class="fn">counter</span>():
+    count = <span class="num">0</span>
+    <span class="kw">def</span> <span class="fn">increment</span>():
+        <span class="kw">nonlocal</span> count    <span class="cm"># 声明 count 来自外层</span>
+        count += <span class="num">1</span>
+        <span class="kw">return</span> count
+    <span class="kw">return</span> increment</code></pre>
+  </div>
+</div>
+
+<div class="qa"><div class="q">闭包 vs 普通嵌套函数</div><div class="a">
+<div class="compare">
+  <div class="left"><h5>普通嵌套函数</h5>仅函数内部定义另一个函数<br>不要求引用外部变量<br>不要求返回内部函数</div>
+  <div class="right"><h5>闭包</h5>必须满足 3 条件<br>内部函数引用外部变量 ✅<br>外部函数返回内部函数 ✅<br>外部函数结束后仍可访问变量 ✅</div>
+</div></div></div>
+
+<div class="card-grid">
+  <div class="mini-card"><h4>🎯 应用场景 ① — 装饰器</h4><p>本质就是闭包，在不修改原函数前提下添加日志、计时等功能。</p></div>
+  <div class="mini-card"><h4>🔒 应用场景 ② — 数据封装</h4><p>模拟类的私有变量，通过闭包隐藏内部状态，只暴露操作接口。</p></div>
+  <div class="mini-card"><h4>🏭 应用场景 ③ — 函数工厂</h4><p>动态生成不同参数的函数，避免重复代码。</p></div>
+  <div class="mini-card"><h4>⚠️ 注意事项 — 内存泄漏</h4><p>闭包保留变量，大对象未释放会导致内存泄漏。不再使用时设引用为 <code>None</code>，或考虑用类替代。</p></div>
+</div>
+</section>
+
+<!-- ============ 3. 函数 ============ -->
+<section id="s3">
+<h2>⚡ 3. 函数相关</h2>
+
+<div class="qa"><div class="q">什么是装饰器（Decorator）？</div><div class="a">
+<p>装饰器是修改函数/类行为的特殊函数，接收函数作为输入，返回新函数。<br>用 <code>@</code> 语法应用，常用于：日志记录、性能测量、权限校验、缓存等。</p>
+<pre><code><span class="kw">def</span> <span class="fn">timer</span>(func):
+    <span class="kw">def</span> <span class="fn">wrapper</span>(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        <span class="fn">print</span>(<span class="str">f"耗时: {time.time() - start:.2f}s"</span>)
+        <span class="kw">return</span> result
+    <span class="kw">return</span> wrapper
+
+<span class="kw">@timer</span>
+<span class="kw">def</span> <span class="fn">slow_func</span>(): ...</code></pre>
+</div></div>
+
+<div class="qa"><div class="q">lambda 函数是什么？</div><div class="a">单表达式的<strong>匿名函数</strong>，常作内联函数用于简单逻辑：<code>add = lambda x, y: x + y</code></div></div>
+
+<div class="qa"><div class="q">*args 和 **kwargs 的区别？</div><div class="a">
+<div class="compare">
+  <div class="left"><h5>*args</h5>接收不确定数量的<strong>位置参数</strong><br>打包为 <strong>tuple</strong><br><code>def f(*args): print(type(args)) # tuple</code></div>
+  <div class="right"><h5>**kwargs</h5>接收不确定数量的<strong>关键字参数</strong><br>打包为 <strong>dict</strong><br><code>def f(**kwargs): print(type(kwargs)) # dict</code></div>
+</div></div></div>
+</section>
+
+<!-- ============ 4. 异步 ============ -->
+<section id="s4">
+<h2>🔄 4. 异步编程（async/await）<span class="badge badge-tip">核心</span></h2>
+
+<div class="qa"><div class="q">Python 中如何完成函数的异步调用？</div><div class="a">
+<p>Python 异步是<strong>"单线程非阻塞"</strong>编程模型，核心解决 IO 密集型任务的阻塞问题。</p>
+<p style="margin-top:1rem"><strong>核心三要素：</strong></p>
+<div class="card-grid">
+  <div class="mini-card"><h4>🧵 协程（Coroutine）</h4><p>用 <code>async def</code> 定义，用 <code>await</code> 暂停等待 IO</p></div>
+  <div class="mini-card"><h4>🔄 事件循环（Event Loop）</h4><p>总调度器，管理所有协程的暂停与恢复</p></div>
+  <div class="mini-card"><h4>📡 IO 多路复用</h4><p>底层依托 select/epoll，操作系统通知 IO 完成</p></div>
+</div>
+<p style="margin-top:1rem"><strong>执行流程：</strong></p>
+<pre><code><span class="kw">async</span> <span class="kw">def</span> <span class="fn">fetch</span>(url):
+    <span class="kw">async</span> <span class="kw">with</span> aiohttp.ClientSession() <span class="kw">as</span> session:
+        <span class="kw">async</span> <span class="kw">with</span> session.get(url) <span class="kw">as</span> resp:
+            <span class="kw">return</span> <span class="kw">await</span> resp.text()
+
+<span class="cm"># 遇到 await → 协程暂停 → 事件循环调度其他协程</span>
+<span class="cm"># IO 完成 → 操作系统通知 → 协程恢复执行</span></code></pre>
+<p style="margin-top:.8rem"><span class="badge badge-imp">特点</span> 无线程切换开销，最大化单线程资源；仅适用 IO 密集型，CPU 密集型用多进程。</p>
+</div></div>
+</section>
+
+<!-- ============ 5. 内存管理 ============ -->
+<section id="s5">
+<h2>🧠 5. 内存管理与垃圾回收</h2>
+
+<div class="card-grid">
+  <div class="mini-card"><h4>🏗️ 内存管理架构</h4><p>Python 内存由<strong>私有堆空间</strong>管控，所有对象置于此。程序员不能直接访问，内存管理器负责分配与回收。</p></div>
+  <div class="mini-card"><h4>🗑️ 垃圾回收机制</h4><p>基于<strong>引用计数</strong>：对象引用计数降为 0 时内存自动回收。额外处理<strong>循环引用</strong>（A→B, B→A 互相引用但都已无用）。</p></div>
+</div>
+<pre><code><span class="kw">import</span> sys
+a = []
+b = a
+sys.getrefcount(a)  <span class="cm"># → 3（a, b, getrefcount 参数各一次引用）</span>
+
+<span class="cm"># 循环引用 —— 需要 GC 模块介入</span>
+<span class="kw">import</span> gc
+gc.collect()  <span class="cm"># 手动触发垃圾回收，检测并回收循环引用</span></code></pre>
+</section>
+
+<!-- ============ 6. GIL ============ -->
+<section id="s6">
+<h2>🔒 6. GIL（全局解释器锁）<span class="badge badge-warn">必考</span></h2>
+
+<div class="qa"><div class="q">什么是 GIL？为什么它重要？</div><div class="a">
+<p>GIL 保证<strong>任意时刻仅一个线程能执行 Python 字节码</strong>。</p>
+<div class="compare">
+  <div class="left"><h5>✅ IO 密集型</h5>多线程效率尚可<br>线程等待 IO 时释放 GIL<br>其他线程有机会执行</div>
+  <div class="right"><h5>❌ CPU 密集型</h5>多核心 CPU 无法并行<br>只能发挥单核性能<br>多线程反而因切换有额外开销</div>
+</div></div></div>
+
+<div class="qa"><div class="q">如何绕过 GIL？</div><div class="a">
+  <div class="card-grid">
+    <div class="mini-card"><h4>🚀 多进程</h4><p>每个进程有独立 Python 解释器和 GIL，真正并行。<code>multiprocessing</code> 模块。</p></div>
+    <div class="mini-card"><h4>📦 C 扩展</h4><p>NumPy/SciPy 等 C 扩展可释放 GIL 执行计算密集型任务。</p></div>
+    <div class="mini-card"><h4>🆕 Python 3.14</h4><p><strong>GIL 从强制变为可选项！</strong>这是 Python 历史上最大的变革之一。</p></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ 7. 迭代器/生成器 ============ -->
+<section id="s7">
+<h2>🔁 7. 迭代器与生成器</h2>
+
+<div class="qa"><div class="q">什么是迭代器（Iterator）？</div><div class="a">
+<p>实现 <code>__iter__</code> 和 <code>__next__</code> 的对象，<strong>懒加载</strong>——用的时候才生成元素，省内存。只能往前取，取完不可复用。</p>
+<ul>
+  <li>列表、字符串等是可迭代对象，调 <code>iter()</code> 转成迭代器</li>
+  <li><code>for</code> 循环本质是自动调用 <code>next()</code>，取完自动捕获 StopIteration</li>
+</ul>
+</div></div>
+
+<div class="qa"><div class="q">什么是生成器（Generator）？<span class="badge badge-imp">高频</span></div><div class="a">
+<p>生成器是实现迭代器的简便方式，含 <code>yield</code> 的函数。逐个生成值，可暂停和恢复执行。</p>
+<div class="card-grid">
+  <div class="mini-card"><h4>[] 列表推导式</h4><p>直接生成完整列表<br>全部加载到内存</p></div>
+  <div class="mini-card"><h4>{} 字典/集合推导式</h4><p>直接生成完整容器<br>全部加载到内存</p></div>
+  <div class="mini-card"><h4>() 生成器表达式</h4><p>返回生成器对象<br><strong>不一次性加载所有元素</strong></p></div>
+</div>
+<pre><code><span class="cm"># 生成器函数</span>
+<span class="kw">def</span> <span class="fn">fib</span>(n):
+    a, b = <span class="num">0</span>, <span class="num">1</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(n):
+        <span class="kw">yield</span> a
+        a, b = b, a + b
+
+<span class="cm"># 生成器表达式</span>
+squares = (x**<span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1000000</span>))  <span class="cm"># 几乎不占内存</span></code></pre>
+</div></div>
+</section>
+
+<!-- ============ 8. 进程/线程通信 ============ -->
+<section id="s8">
+<h2>📡 8. 进程间通信 & 线程通信 <span class="badge badge-imp">高频</span></h2>
+
+<h3>多进程通信（4 种方式）</h3>
+<table style="width:100%;border-collapse:collapse;margin:.8rem 0;">
+<thead><tr style="background:#0f172a;">
+  <th style="padding:.6rem;text-align:left;border-bottom:1px solid var(--border);">方式</th>
+  <th style="padding:.6rem;text-align:left;border-bottom:1px solid var(--border);">原理</th>
+  <th style="padding:.6rem;text-align:left;border-bottom:1px solid var(--border);">特点</th>
+  <th style="padding:.6rem;text-align:left;border-bottom:1px solid var(--border);">适用</th>
+</tr></thead>
+<tbody>
+  <tr><td style="padding:.6rem;border-bottom:1px solid var(--border);"><strong>管道 Pipe</strong></td><td style="padding:.6rem;border-bottom:1px solid var(--border);">基于内存</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">简单高效，双向/单向；不支持多进程同时读写</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">父子/兄弟进程</td></tr>
+  <tr><td style="padding:.6rem;border-bottom:1px solid var(--border);"><strong>队列 Queue</strong></td><td style="padding:.6rem;border-bottom:1px solid var(--border);">管道 + 锁</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">自带进程安全，无需手动加锁</td><td style="padding:.6rem;border-bottom:1px solid var(--border);"><span class="badge badge-tip">最常用</span> 生产者-消费者</td></tr>
+  <tr><td style="padding:.6rem;border-bottom:1px solid var(--border);"><strong>共享内存</strong></td><td style="padding:.6rem;border-bottom:1px solid var(--border);">Value/Array</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">速度最快；需手动加锁防并发冲突</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">大量数据传输</td></tr>
+  <tr><td style="padding:.6rem;border-bottom:1px solid var(--border);"><strong>管理器 Manager</strong></td><td style="padding:.6rem;border-bottom:1px solid var(--border);">服务进程+客户端代理</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">支持复杂结构（dict/list），可跨机；效率低</td><td style="padding:.6rem;border-bottom:1px solid var(--border);">共享复杂数据</td></tr>
+</tbody>
+</table>
+<p style="color:var(--sub);font-size:.85rem;">补充：Event/Signal 用于进程间同步（通知状态变化），不传递业务数据。</p>
+
+<h3>多线程通信</h3>
+<div class="card-grid">
+  <div class="mini-card"><h4>① 共享全局变量</h4><p>最简单，但<strong>无内置线程安全</strong>，需手动加锁（Lock）。</p></div>
+  <div class="mini-card"><h4>② Queue 队列 <span class="badge badge-tip">最常用</span></h4><p>内置互斥锁，无需手动加锁，适合生产者-消费者模型。</p></div>
+  <div class="mini-card"><h4>③ Event / Condition</h4><p>同步原语，协调线程执行顺序，不直接传递业务数据。</p></div>
+</div>
+
+<div style="margin-top:1rem;padding:1rem;background:#4ade8022;border:1px solid #4ade8044;border-radius:10px;">
+<strong>💡 核心对比：</strong>线程共享进程内存 → 通信比进程简单高效；进程天然隔离 → 需显式通信机制，但更安全。
+</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="text-align:center;color:var(--sub);padding:2rem;font-size:.85rem;">
+  <p>📋 来源：尚硅谷研究院 · 大模型技术高频面试题 V2.1.9</p>
+  <p style="margin-top:.3rem;">文件操作、os 模块等细节请查阅知识库完整文档</p>
+</footer>
+
+</div>
+</body>
+</html>
